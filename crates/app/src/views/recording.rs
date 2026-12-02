@@ -114,6 +114,7 @@ pub(super) fn use_recording(
                 let mut tick = 0u64;
                 loop {
                     tick += 1;
+                    crate::watchdog::beat(*status.peek() != Status::Idle);
                     // Windows come and go: the list follows while it's on show (every 2 s).
                     if tick.is_multiple_of(20)
                         && *status.peek() == Status::Idle
@@ -209,6 +210,8 @@ pub(super) fn use_recording(
                                 }
                                 error.set(Some(e));
                                 status.set(Status::Idle);
+                                // Started from the menu bar with the window hidden: show why.
+                                window().set_visible(true);
                             }
                         }
                     }
