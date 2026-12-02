@@ -213,7 +213,10 @@ pub fn App() -> Element {
             let system_audio = settings.peek().system_audio;
             begin((dir, Options { source, system_audio, clicked, ..Options::default() }));
         }
-        Err(e) => error.set(Some(format!("Can't create the take's folder: {e}"))),
+        Err(e) => {
+            error.set(Some(format!("Can't create the take's folder: {e}")));
+            window().set_visible(true);
+        }
     });
 
     let toggle = {

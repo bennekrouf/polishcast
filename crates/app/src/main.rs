@@ -18,6 +18,7 @@ mod settings;
 mod takes;
 mod transcribing;
 mod views;
+mod watchdog;
 
 use dioxus::desktop::{Config, LogicalSize, WindowBuilder, WindowCloseBehaviour};
 
@@ -33,6 +34,7 @@ fn main() {
         instance::Claim::First(lock) => lock,
         instance::Claim::AlreadyRunning => return,
     };
+    watchdog::spawn();
     let cfg = Config::new()
         .with_data_directory(webview_data_dir())
         .with_window(
