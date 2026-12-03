@@ -16,6 +16,13 @@ Each heading is dated on the day its tag was pushed. Releases that carried only
 build or packaging work say so rather than being hidden: the version numbers a
 user sees in the update prompt should all be accounted for.
 
+## [Unreleased]
+
+### Added
+
+- A new toggle in Settings lets you turn the microphone on or off before you
+  record. Turn it off to keep room noise out of your take.
+
 ## [0.1.73] - 2026-12-02
 
 ### Fixed
