@@ -210,8 +210,8 @@ pub fn App() -> Element {
     };
     let start = use_callback(move |(source, clicked): (Source, bool)| match takes::new_dir() {
         Ok(dir) => {
-            let system_audio = settings.peek().system_audio;
-            begin((dir, Options { source, system_audio, clicked, ..Options::default() }));
+            let (system_audio, microphone) = (settings.peek().system_audio, settings.peek().microphone);
+            begin((dir, Options { source, system_audio, microphone, clicked, ..Options::default() }));
         }
         Err(e) => {
             error.set(Some(format!("Can't create the take's folder: {e}")));
@@ -466,6 +466,7 @@ fn RecordSettings(
     ];
     rsx! {
         div { class: "record-settings",
+            p { class: "hint", "Before you record: what to capture. The export later only shapes the video." }
             if polishcast_capture::RECORDS_WINDOWS_AND_AREAS {
                 div { class: "segmented",
                     for &(kind, name, tip) in sources {
@@ -511,8 +512,17 @@ fn RecordSettings(
                         disabled: busy,
                         onchange: move |e| set(&|s: &mut Settings| s.system_audio = e.checked()),
                     }
-                    "Record the Mac's sound too"
+                    "Record the Mac's sound (video, music…)"
                 }
+            }
+            label { class: "check",
+                input {
+                    r#type: "checkbox",
+                    checked: current.microphone,
+                    disabled: busy,
+                    onchange: move |e| set(&|s: &mut Settings| s.microphone = e.checked()),
+                }
+                "Record the microphone (off: no room noise)"
             }
         }
     }

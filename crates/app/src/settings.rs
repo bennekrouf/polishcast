@@ -20,6 +20,9 @@ pub struct Settings {
     /// Sound played by apps, recorded along with the microphone.
     #[serde(default)]
     pub system_audio: bool,
+    /// The microphone is recorded: off to keep room noise (a train, a café) out of the take.
+    #[serde(default = "on")]
+    pub microphone: bool,
     /// Asked not to be offered to remove Small Video.app, the app under its old name.
     #[serde(default)]
     pub keep_old_app: bool,
@@ -70,6 +73,7 @@ impl Default for Settings {
         Self {
             source: SourceKind::default(),
             system_audio: false,
+            microphone: true,
             keep_old_app: false,
             sidebar_width: None,
             allow_mcp_recording: true,
