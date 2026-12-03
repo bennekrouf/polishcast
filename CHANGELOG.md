@@ -24,6 +24,13 @@ user sees in the update prompt should all be accounted for.
   any export, transcription, video import or file shrinking has finished.
 - On Windows, that restart no longer risks leaving PolishCast closed.
 
+## [0.1.74] - 2026-12-03
+
+### Added
+
+- A new toggle in Settings lets you turn the microphone on or off before you
+  record. Turn it off to keep room noise out of your take.
+
 ## [0.1.73] - 2026-12-02
 
 ### Fixed
