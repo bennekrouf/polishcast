@@ -102,7 +102,9 @@ pub(super) fn use_recording(
                     if t.compact {
                         compacting.write().insert(t.dir.clone());
                         let (tx, dir) = (compacted_tx.clone(), t.dir.clone());
+                        let job = crate::watchdog::job();
                         std::thread::spawn(move || {
+                            let _job = job;
                             let result = compact(&dir.join(take::SCREEN)).map_err(|e| format!("{e:#}"));
                             let _ = tx.send((dir, result));
                         });
@@ -191,7 +193,9 @@ pub(super) fn use_recording(
                             // before the take opens: its pauses are measured once, from the file.
                             Event::Finished(t) if t.sound.is_some() => {
                                 let tx = mixed_tx.clone();
+                                let job = crate::watchdog::job();
                                 std::thread::spawn(move || {
+                                    let _job = job;
                                     let offset = t.sound.unwrap_or_default();
                                     let file = t.dir.join(take::SCREEN);
                                     let result = sound::mix_in(&file, &t.dir.join(take::SOUND), offset);

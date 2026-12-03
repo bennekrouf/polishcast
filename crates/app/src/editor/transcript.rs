@@ -78,7 +78,9 @@ pub(super) fn TranscriptPanel(dir: PathBuf) -> Element {
             let (progress, cancel) = (Arc::new(Progress::default()), Arc::new(AtomicBool::new(false)));
             let (tx, done) = mpsc::channel();
             let (dir, p, c) = (dir.clone(), progress.clone(), cancel.clone());
+            let job = crate::watchdog::job();
             std::thread::spawn(move || {
+                let _job = job;
                 let _ = tx.send(transcribing::transcribe(&dir, None, &p, &c));
             });
             fraction.set(0.0);
@@ -91,7 +93,9 @@ pub(super) fn TranscriptPanel(dir: PathBuf) -> Element {
         move |_| {
             let (tx, done) = mpsc::channel();
             let dir = dir.clone();
+            let job = crate::watchdog::job();
             std::thread::spawn(move || {
+                let _job = job;
                 let _ = tx.send(transcribing::name_chapters(&dir).map(|_| ()));
             });
             state.set(State::Naming(done));

@@ -28,6 +28,7 @@ fn main() {
     if std::env::args().nth(1).as_deref() == Some("mcp") {
         return mcp::serve();
     }
+    watchdog::wait_for_previous();
     // A launch while PolishCast already runs (its window closed, in the notification area)
     // shows that one instead of starting a second, hidden copy.
     let _instance = match instance::claim(&webview_data_dir()) {
