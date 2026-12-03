@@ -46,7 +46,13 @@ pub(super) fn sidebar(
                                 let (mut library, mut selected, mut error, mut notice) = (library, selected, error, notice);
                                 notice.set(Some("Importing the video…".into()));
                                 spawn(async move {
-                                    let got = tokio::task::spawn_blocking(move || takes::import(&path))
+                                    let got = tokio::task::spawn_blocking({
+                                        let job = crate::watchdog::job();
+                                        move || {
+                                            let _job = job;
+                                            takes::import(&path)
+                                        }
+                                    })
                                         .await
                                         .unwrap_or_else(|e| Err(e.to_string()));
                                     notice.set(None);

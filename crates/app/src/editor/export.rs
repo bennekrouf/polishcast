@@ -145,7 +145,9 @@ pub(super) fn ExportPanel(doc: Doc, dir: PathBuf) -> Element {
             let settings = settings();
             let (dir, out) = (dir.clone(), export_path(&dir, &name, settings.format));
             let (p, c, target) = (progress.clone(), cancel.clone(), out.clone());
+            let job = crate::watchdog::job();
             std::thread::spawn(move || {
+                let _job = job;
                 let _ = tx.send(polishcast_export::export(&dir, &target, settings, &p, &c));
             });
             fraction.set(0.0);
