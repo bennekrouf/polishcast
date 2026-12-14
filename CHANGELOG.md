@@ -16,6 +16,15 @@ Each heading is dated on the day its tag was pushed. Releases that carried only
 build or packaging work say so rather than being hidden: the version numbers a
 user sees in the update prompt should all be accounted for.
 
+## [Unreleased]
+
+### Changed
+
+- The MCP window now adds PolishCast to Cursor and Hermes too, beside ChatGPT
+  (through Codex), Claude and Claude Code, and says why Grok Bot can't reach
+  it: Grok Bot runs on a computer of its own in the cloud. VS Code is no
+  longer listed.
+
 ## [0.1.75] - 2026-12-03
 
 ### Fixed
