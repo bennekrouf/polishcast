@@ -58,6 +58,13 @@ const SERVER: Server =
     Server { name: "polishcast", version: env!("CARGO_PKG_VERSION"), instructions: INSTRUCTIONS, tools, library: true };
 
 pub fn serve() {
+    // The licence as api0 sees it, before the first export: a person who only ever uses
+    // PolishCast from Claude has no window to check it, and would stay on the free version's
+    // exports with a Pro plan. At most once a day, as the window does; offline, the last
+    // answer stands.
+    if let Ok(rt) = tokio::runtime::Builder::new_current_thread().enable_all().build() {
+        rt.block_on(desktop_kit::licence::refresh(false));
+    }
     SERVER.serve(call);
 }
 
