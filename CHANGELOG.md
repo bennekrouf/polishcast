@@ -16,6 +16,14 @@ Each heading is dated on the day its tag was pushed. Releases that carried only
 build or packaging work say so rather than being hidden: the version numbers a
 user sees in the update prompt should all be accounted for.
 
+## [Unreleased]
+
+### Fixed
+
+- PolishCast Pro used only from Claude: the MCP server now checks the licence with
+  api0 when it starts (at most once a day), so a Pro plan unlocks every export
+  without the window having been opened first.
+
 ## [0.1.77] - 2026-12-14
 
 ### Changed
