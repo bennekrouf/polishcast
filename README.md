@@ -240,11 +240,13 @@ Source-available under the [PolyForm Noncommercial License 1.0.0](LICENSE), like
 - **Free** for personal use, learning, research and hobby projects, and for
   charities, schools, universities and government institutions.
 - **Commercial use requires a licence** — including a solo consultant using it
-  on client work, and an employee using it at their job. Get in touch at
-  <https://mayorana.ch/en/contact>.
+  on client work, and an employee using it at their job. That licence is
+  [PolishCast Pro](https://mayorana.ch/en/apps/polishcast), bought on
+  PolishCast's page; it also lifts the free version's limit of 10 exported
+  videos.
 
 This is deliberately not an OSI-approved open source licence: the source is
-public and readable, but companies using it for work need a commercial licence.
+public and readable, but companies using it for work buy PolishCast Pro.
 
 The name, logo and icons are trademarks and are not covered by that licence —
 fork it and rebrand it. See [TRADEMARK.md](TRADEMARK.md).
